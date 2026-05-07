@@ -18,6 +18,27 @@ function listar() {
     return lerDados();
 }
 
+function salvarDados(dados){
+    fs.writeFileSync(
+        filePath,
+        JSON.stringify(dados, null, 2)
+    );
+}
+
+function salvar(fornecedor) {
+    let fornecedores = lerDados();
+    const novo = {
+        id: fornecedores.length > 0 ? 
+        fornecedores[fornecedores.length - 1].id + 1 
+        : 1,
+        nome: fornecedor.nome
+        //email: fornecedor.email
+    };
+    fornecedores.push(novo);
+    salvarDados(fornecedores);
+}
+
 module.exports = {
-    listar
+    listar,
+    salvar
 }

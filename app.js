@@ -25,7 +25,6 @@ const clienteRoutes = require("./routes/clienteRoutes");
 app.use("/clientes", clienteRoutes);
 
 
-
 // 🔥 INDEX PRINCIPAL
 app.get("/", (req, res) => {
   res.render("index", {
